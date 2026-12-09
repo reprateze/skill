@@ -25,6 +25,40 @@ negações, citações literais e se alguma evidência se perdeu entre uma etapa
 As instruções de cada etapa estão nos arquivos `skill-*.txt` (fonte única). O `gemini/gerar_habilidades.py` gera a partir
 deles as habilidades do Gemini em `gemini/habilidades/`.
 
+## Os scripts
+
+O fluxo depende de três scripts. Os outros são a forma de usá-los com o Gemini.
+
+| Script | Papel | Sem ele |
+|---|---|---|
+| `preparar_blocos.py` | Numera as falas e divide a reunião em partes | não existe `[T-034]`, então as evidências não têm onde se apoiar |
+| `resolver_evidencias.py` | Troca `{{trecho}}` por ID e horário | o documento sai com `{{...}}` no lugar das referências e o fluxo não fecha |
+| `validar_rastreabilidade.py` | Confere a cadeia inteira | o fluxo roda, mas não há como saber se algo foi inventado ou perdido sem reler a reunião |
+
+Os dois primeiros são necessários para o fluxo funcionar; o validador é necessário para confiar no resultado.
+
+Os de apoio:
+
+- `gemini/passo.py` chama os três na ordem certa entre as etapas do Gemini e monta as pastas com o que anexar;
+- `painel/painel.py` é a interface no navegador por cima do `passo.py`;
+- `exportar_docx.py` converte o documento final para Word;
+- `gemini/gerar_habilidades.py` regera as habilidades do Gemini quando um `skill-*.txt` muda.
+
+Se o fluxo passar a rodar em outro modelo, ou automatizado por API, os três principais continuam iguais e só a camada de apoio muda.
+
+### Por que scripts, e não só a IA
+
+O modelo é bom em interpretar: perceber que uma fala é uma regra, que duas pessoas discordam, que algo dito 20 minutos depois
+corrige o que veio antes. Numerar, procurar texto exato, contar e comparar listas longas sem esquecer nada é trabalho para código.
+
+Pedir à IA o número da fala é pedir que ela invente um número plausível; copiar a frase é fácil para ela, e achar essa frase
+no texto é trivial para o script. Pedir que ela revise o próprio trabalho repete os pontos cegos de quem escreveu, enquanto o
+validador confere as 156 evidências da reunião de teste em um segundo, sempre do mesmo jeito. Nos testes ele pegou 7 de 7 erros
+plantados na preparação e 13 de 13 nas etapas seguintes, inclusive um "não" apagado de uma regra.
+
+O limite: os scripts conferem forma e literalidade, não sentido. Se o modelo resumir uma regra com o sentido trocado mas citar a
+fala certa, a citação passa. Por isso existem o checkpoint do analista e o Anexo A do documento.
+
 ## Como usar
 
 Precisa de Python 3.10 ou mais novo. Não há dependências externas.
