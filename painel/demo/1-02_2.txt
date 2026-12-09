@@ -1,0 +1,39 @@
+# Relatório de preparação
+Reunião: Painel de Ruptura de Estoque
+Base: parte-02_2.md (54 blocos, T-069 a T-122)
+
+## Trechos removidos (bloco inteiro)
+| ID / Intervalo | Horário | Motivo |
+|---|---|---|
+| T-095 a T-096 | 00:28:36 | Comentários sobre queda de conexão de participante (logística da reunião). |
+| T-106 | 00:28:36 | Aviso de reconexão após queda de internet (logística da reunião). |
+| T-120 a T-122 | 00:33:43 | Conversa fora do assunto (convite para almoço) e logística da reunião (pedido para parar a gravação) após o encerramento. |
+
+## Trechos inaudíveis ou incompletos
+| ID | Horário | Trecho / Marca | Observação (o que ficou incompleto) |
+|---|---|---|---|
+| T-094 | 00:28:36 | O conector do Interact tem um limite de linhas por consulta, acho que é de | Fala interrompida por queda de conexão do participante antes de informar o valor do limite de linhas por consulta do conector do Interact. |
+
+## Termos a verificar
+| ID | Horário | Trecho com a marca | Termo sugerido |
+|---|---|---|---|
+| — | — | — | — |
+
+## Participantes (para confirmação do analista)
+| Nome (como na transcrição) | Papel / Área informado na própria fala ou origem | Papel / Área confirmado pelo analista |
+|---|---|---|
+| Lucas Andrade | Condutor do levantamento e consolidação de requisitos (T-069, T-079, T-110, T-116) | |
+| Paula Siqueira | Engenharia de dados / camada gold do Data Lake (T-069, T-070, T-109) | |
+| Marcos Vieira | Responsável pela planilha da curva ABC e lista de sazonais / supply chain (T-073, T-116) | |
+| Fernanda Lima | Gestão de supply chain / ponto focal com a diretoria (T-076, T-086, T-088, T-104, T-108) | |
+| Sala de Reunião 3 | Microfone compartilhado: Tatiane, regional Sul (T-080, T-103; despedida em T-119) | |
+| Diego Martins | BI / responsável pelo painel no Interact e conector (T-082, T-084, T-089, T-094) | |
+
+## Checklist do analista (antes da Skill 2)
+- [ ] Resolver cada `[VERIFICAR: ...]` na `transcricao-preparada.md`: trocar por `[CONFIRMADO: termo correto]` (ex.: `ícone esteira [CONFIRMADO: ICMS-ST]`) ou por `[CONFIRMADO: termo original]` se a transcrição estava certa. Marcas não resolvidas seguem como `Termo a verificar`.
+- [ ] Preencher o papel/área de cada participante (aqui ou em `participantes.md`).
+- [ ] Conferir se algum bloco removido tinha conteúdo de negócio.
+
+## Observações
+- Corte parcial: `T-082` — removida saudação de chegada ("Bom dia, pessoal, cheguei. "), mantendo a identificação de papel/área ("Diego, do BI.").
+- Conferência: 54 blocos na base, 48 na preparada, 6 removidos (todos listados acima); números, negações e marcadores conferidos.

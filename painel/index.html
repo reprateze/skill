@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Levantamento de Requisitos · Painel</title>
+<style>
+  :root {
+    --fundo: #f4f6fa; --cartao: #fff; --texto: #1d2433; --suave: #5b6478; --borda: #dfe3ec;
+    --azul: #2f5fd0; --azul-claro: #e8eefc; --verde: #1e8a4c; --verde-claro: #e6f5ec;
+    --vermelho: #c23b3b; --vermelho-claro: #fbeaea; --amarelo-claro: #fff6dc;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; background: var(--fundo); color: var(--texto); }
+  header { background: #1f2a44; color: #fff; padding: 14px 28px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .sub { color: #aab4cc; font-size: 13px; }
+  header .dir { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  select, input[type=text], textarea { font: inherit; border: 1px solid var(--borda); border-radius: 8px; padding: 8px 10px; background: #fff; color: var(--texto); }
+  header select { min-width: 240px; }
+  main { max-width: 980px; margin: 24px auto; padding: 0 20px 60px; }
+  .trilha { display: flex; gap: 4px; margin-bottom: 20px; flex-wrap: wrap; }
+  .trilha div { flex: 1; min-width: 92px; text-align: center; font-size: 12.5px; padding: 8px 4px; border-radius: 8px; background: #e7eaf1; color: var(--suave); }
+  .trilha .feito { background: var(--verde-claro); color: var(--verde); }
+  .trilha .atual { background: var(--azul); color: #fff; font-weight: 600; }
+  .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 22px 26px; margin-bottom: 18px; }
+  .cartao h2 { margin: 0 0 4px; font-size: 19px; }
+  .cartao .desc { color: var(--suave); margin: 0 0 18px; }
+  .passo { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--borda); }
+  .passo:first-of-type { border-top: 0; }
+  .num { width: 28px; height: 28px; border-radius: 50%; background: var(--azul-claro); color: var(--azul); font-weight: 700; display: grid; place-items: center; font-size: 14px; }
+  .passo > div > b:first-child { display: block; margin-bottom: 6px; }
+  button, .botao { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; background: var(--azul); color: #fff; text-decoration: none; display: inline-block; }
+  button.sec, .botao.sec { background: var(--azul-claro); color: var(--azul); }
+  button:disabled { opacity: .55; cursor: wait; }
+  .pedido { display: flex; gap: 8px; align-items: center; }
+  .pedido code { flex: 1; background: #f1f3f8; border: 1px solid var(--borda); border-radius: 8px; padding: 9px 12px; font: 14px Consolas, monospace; }
+  .arquivos { list-style: none; padding: 0; margin: 8px 0 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .arquivos li { background: #f1f3f8; border: 1px solid var(--borda); border-radius: 6px; padding: 3px 10px; font-size: 13.5px; }
+  .arquivos a { color: var(--texto); text-decoration: none; }
+  .soltar { border: 2px dashed #b9c3d8; border-radius: 10px; padding: 18px; text-align: center; color: var(--suave); cursor: pointer; transition: .15s; }
+  .soltar.sobre { border-color: var(--azul); background: var(--azul-claro); }
+  .soltar .lista { color: var(--texto); font-weight: 600; margin-top: 6px; }
+  textarea { width: 100%; min-height: 90px; margin-top: 10px; font: 13px Consolas, monospace; }
+  .acoes { display: flex; gap: 10px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .resultado { border-radius: 10px; padding: 14px 18px; margin-bottom: 18px; }
+  .resultado.ok { background: var(--verde-claro); border: 1px solid #b6e0c6; }
+  .resultado.erro { background: var(--vermelho-claro); border: 1px solid #efc4c4; }
+  .resultado.atencao { background: var(--amarelo-claro); border: 1px solid #f0d98a; }
+  .resultado.atencao h3 { color: #8a6400; }
+  .resultado h3 { margin: 0 0 6px; font-size: 16px; }
+  .resultado.ok h3 { color: var(--verde); } .resultado.erro h3 { color: var(--vermelho); }
+  pre { white-space: pre-wrap; word-break: break-word; background: rgba(255,255,255,.7); border-radius: 8px; padding: 10px 12px; font: 12.5px/1.45 Consolas, monospace; max-height: 320px; overflow: auto; margin: 8px 0 0; }
+  details summary { cursor: pointer; color: var(--suave); font-size: 13.5px; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  td, th { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--borda); vertical-align: middle; font-size: 14px; }
+  th { color: var(--suave); font-weight: 600; font-size: 13px; }
+  td input { width: 100%; }
+  .ctx { font-size: 13.5px; color: var(--suave); }
+  .ctx mark { background: var(--amarelo-claro); color: var(--texto); padding: 0 3px; border-radius: 3px; }
+  .numeros { display: flex; gap: 12px; margin: 14px 0 18px; flex-wrap: wrap; }
+  .numeros div { flex: 1; min-width: 120px; background: #f1f3f8; border-radius: 10px; padding: 12px 14px; }
+  .numeros strong { display: block; font-size: 26px; }
+  .numeros span { color: var(--suave); font-size: 13px; }
+  .demo-tag { background: #ffe9a8; color: #7a5a00; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-left: 8px; vertical-align: middle; }
+  .dica { background: var(--amarelo-claro); border-radius: 8px; padding: 9px 12px; font-size: 13.5px; margin-top: 10px; }
+  .oculto { display: none !important; }
+  .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 700px) { .grade2 { grid-template-columns: 1fr; } }
+  label.campo { display: block; font-weight: 600; margin: 12px 0 4px; }
+  label.campo span { font-weight: 400; color: var(--suave); }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Levantamento de Requisitos</h1><div class="sub">Transcrição → Gemini → documento rastreável</div></div>
+  <div class="dir">
+    <select id="seletor" title="Análises"></select>
+    <button class="sec" onclick="mostrarNova()">+ Nova análise</button>
+  </div>
+</header>
+<main>
+  <div id="vazio" class="cartao oculto">
+    <h2>Nenhuma análise ainda</h2>
+    <p class="desc">Comece uma análise com a transcrição de uma reunião, ou rode a demonstração com uma reunião de exemplo.</p>
+    <button onclick="mostrarNova()">Começar</button>
+  </div>
+  <div id="nova" class="cartao oculto">
+    <h2>Nova análise</h2>
+    <p class="desc">A transcrição fica só neste computador. O que vai para o Gemini é o que você mesmo anexar, etapa por etapa.</p>
+    <label class="campo">Nome da reunião</label>
+    <input type="text" id="novoNome" placeholder="Ex.: Painel de Ruptura de Estoque" style="width:100%">
+    <div class="grade2">
+      <div>
+        <label class="campo">Transcrição <span>(.txt, .vtt ou .docx do Teams/Meet)</span></label>
+        <div class="soltar" id="zonaTranscricao">Arraste o arquivo aqui ou clique<div class="lista"></div></div>
+      </div>
+      <div>
+        <label class="campo">Roteiro de perguntas <span>(opcional)</span></label>
+        <div class="soltar" id="zonaRoteiro">Arraste o arquivo aqui ou clique<div class="lista"></div></div>
+      </div>
+    </div>
+    <div class="acoes">
+      <button id="btnCriar" onclick="criar(false)">Preparar transcrição</button>
+      <button class="sec" onclick="criar(true)">Usar reunião de exemplo (demonstração)</button>
+      <button class="sec" onclick="cancelarNova()" id="btnCancelar">Cancelar</button>
+    </div>
+  </div>
+
+  <div id="analise" class="oculto">
+    <div class="trilha" id="trilha"></div>
+    <div id="resultado"></div>
+    <div id="etapa"></div>
+  </div>
+</main>
+
+<script>
+let atual = new URLSearchParams(location.search).get("analise"), est = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+async function api(rota, dados) {
+  const r = await fetch(rota, dados ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(dados)} : {});
+  return r.json();
+}
+function arquivoB64(f) {
+  return new Promise((ok, falha) => {
+    const r = new FileReader();
+    r.onload = () => ok({nome: f.name, base64: r.result.split(",")[1]});
+    r.onerror = falha; r.readAsDataURL(f);
+  });
+}
+function zona(el, multiplo, aoMudar) {
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.multiple = multiplo; inp.className = "oculto"; el.appendChild(inp);
+  el.arquivos = [];
+  const definir = fs => { el.arquivos = multiplo ? [...el.arquivos, ...fs] : fs.slice(0, 1);
+    el.querySelector(".lista").textContent = el.arquivos.map(f => f.name).join(" · "); aoMudar && aoMudar(); };
+  el.onclick = e => { if (e.target === el || e.target.parentNode === el) inp.click(); };
+  inp.onchange = () => definir([...inp.files]);
+  el.ondragover = e => { e.preventDefault(); el.classList.add("sobre"); };
+  el.ondragleave = () => el.classList.remove("sobre");
+  el.ondrop = e => { e.preventDefault(); el.classList.remove("sobre"); definir([...e.dataTransfer.files]); };
+  el.limpar = () => { el.arquivos = []; el.querySelector(".lista").textContent = ""; inp.value = ""; };
+}
+async function copiar(texto, botao) {
+  try { await navigator.clipboard.writeText(texto); } catch { const t = document.createElement("textarea"); t.value = texto; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const antes = botao.textContent; botao.textContent = "Copiado ✓"; setTimeout(() => botao.textContent = antes, 1500);
+}
+
+async function carregarLista(selecionar) {
+  const lista = await api("/api/analises");
+  const sel = $("#seletor");
+  sel.innerHTML = lista.map(a => `<option value="${esc(a.nome)}">${esc(a.nome)}${a.demo ? " (demo)" : ""} — ${a.etapa === "fim" ? "pronto" : "etapa " + a.etapa}</option>`).join("");
+  sel.classList.toggle("oculto", !lista.length);
+  if (!lista.length) { $("#vazio").classList.remove("oculto"); $("#analise").classList.add("oculto"); return; }
+  $("#vazio").classList.add("oculto");
+  atual = selecionar || atual || lista[0].nome;
+  sel.value = atual;
+  await abrir(atual);
+}
+$("#seletor").onchange = e => abrir(e.target.value);
+
+function mostrarNova() { $("#nova").classList.remove("oculto"); $("#analise").classList.add("oculto"); $("#vazio").classList.add("oculto"); $("#novoNome").focus(); }
+function cancelarNova() { $("#nova").classList.add("oculto"); carregarLista(); }
+async function criar(demo) {
+  const zt = $("#zonaTranscricao"), zr = $("#zonaRoteiro");
+  const nome = $("#novoNome").value.trim() || (demo ? "Demonstração - Ruptura de Estoque" : "");
+  if (!nome) return alert("Dê um nome para a reunião.");
+  if (!demo && !zt.arquivos.length) return alert("Anexe a transcrição.");
+  const dados = {nome, demo};
+  if (!demo) dados.transcricao = await arquivoB64(zt.arquivos[0]);
+  if (zr.arquivos.length) dados.roteiro = await arquivoB64(zr.arquivos[0]);
+  document.querySelectorAll("#nova button").forEach(b => b.disabled = true);
+  const r = await api("/api/nova", dados);
+  document.querySelectorAll("#nova button").forEach(b => b.disabled = false);
+  if (r.erro) return alert(r.erro);
+  zt.limpar(); zr.limpar(); $("#novoNome").value = "";
+  $("#nova").classList.add("oculto");
+  await carregarLista(r.nome);
+}
+
+async function abrir(nome) {
+  atual = nome;
+  est = await api("/api/estado?nome=" + encodeURIComponent(nome));
+  $("#analise").classList.remove("oculto"); $("#nova").classList.add("oculto");
+  desenharTrilha(); desenharResultado(); desenharEtapa();
+}
+function desenharTrilha() {
+  const ordem = est.etapas.map(e => e[0]); const i = ordem.indexOf(est.etapa);
+  $("#trilha").innerHTML = est.etapas.map(([k, rot], j) => {
+    let txt = rot;
+    if (k === est.etapa && est.parte && est.partes.length > 1) txt += ` (parte ${est.parte}/${est.partes.length})`;
+    return `<div class="${j < i ? "feito" : j === i ? "atual" : ""}">${esc(txt)}</div>`;
+  }).join("");
+}
+function desenharResultado() {
+  const u = est.ultimo;
+  if (!u || est.etapa === "fim") { $("#resultado").innerHTML = ""; return; }
+  const atencao = (u.saida || "").split("\n").filter(l => l.includes("ATENÇÃO:")).map(l => l.split("ATENÇÃO:")[1].trim());
+  if (u.ok && atencao.length) {
+    $("#resultado").innerHTML = `<div class="resultado atencao"><h3>⚠ Passou, mas confira ${atencao.length === 1 ? "este ponto" : "estes " + atencao.length + " pontos"}</h3>
+      <div>Uma negação ou número aparece menos vezes do que na fala original. Se era só repetição ("não, não"), está tudo certo.
+      Se o Gemini apagou algo com sentido, corrija na transcrição preparada antes do checkpoint.</div>
+      <pre>${esc(atencao.join("\n"))}</pre>
+      <details><summary>Ver detalhes da conferência (${esc(u.quando)})</summary><pre>${esc(u.saida)}</pre></details></div>`;
+  } else if (u.ok) {
+    $("#resultado").innerHTML = `<div class="resultado ok"><h3>✓ Conferido sem erros</h3>
+      <div>A resposta anterior passou no resolvedor e no validador. Siga para o próximo passo abaixo.</div>
+      <details><summary>Ver detalhes da conferência (${esc(u.quando)})</summary><pre>${esc(u.saida)}</pre></details></div>`;
+  } else {
+    $("#resultado").innerHTML = `<div class="resultado erro"><h3>✗ O script encontrou problemas</h3>
+      ${u.correcao ? `<div>Cole a mensagem abaixo <b>na mesma conversa do Gemini</b> e traga a nova resposta no passo 4.</div>
+      <div class="acoes"><button id="btnCorr">Copiar mensagem de correção</button></div>
+      <pre>${esc(u.correcao)}</pre>` : `<div>Confira se anexou a resposta certa (da etapa e parte atuais).</div>`}
+      <details><summary>Ver saída completa (${esc(u.quando)})</summary><pre>${esc(u.saida)}</pre></details></div>`;
+    const b = $("#btnCorr"); if (b) b.onclick = () => copiar(u.correcao, b);
+  }
+}
+function linkArq(caminho, rotulo, ver) {
+  return `<a href="/arquivo?nome=${encodeURIComponent(est.nome)}&p=${encodeURIComponent(caminho)}${ver ? "&ver=1" : ""}" target="_blank">${esc(rotulo)}</a>`;
+}
+
+function desenharEtapa() {
+  const e = est, alvo = $("#etapa");
+  if (e.etapa === "checkpoint") return desenharCheckpoint(alvo);
+  if (e.etapa === "fim") return desenharFim(alvo);
+  if (!e.habilidade) { alvo.innerHTML = `<div class="cartao"><h2>Etapa 0</h2><p class="desc">A transcrição não foi preparada. Veja os detalhes acima.</p></div>`; return; }
+  const titulos = {"1": "Preparação (limpeza da transcrição)", "2": "Extração de regras e requisitos", "2.5": "Reconciliação das partes",
+                   "3": "Consolidação (requisitos e critérios de aceite)", "4": "Documento final"};
+  const parte = e.parte ? ` — parte ${e.parte} de ${e.partes.length}` : "";
+  alvo.innerHTML = `<div class="cartao">
+    <h2>${esc(titulos[e.etapa])}${parte}${e.demo ? '<span class="demo-tag">DEMONSTRAÇÃO</span>' : ""}</h2>
+    <p class="desc">Habilidade do Gemini: <b>@${esc(e.habilidade)}</b></p>
+    <div class="passo"><div class="num">1</div><div><b>Abra uma conversa nova no Gemini</b>
+      <a class="botao sec" href="https://gemini.google.com/app" target="_blank">Abrir o Gemini ↗</a>
+      <div class="ctx" style="margin-top:6px">Uma conversa nova por etapa (e por parte), para o Gemini não misturar o contexto.</div></div></div>
+    <div class="passo"><div class="num">2</div><div><b>Anexe estes ${e.arquivos.length} arquivos</b>
+      <ul class="arquivos">${e.arquivos.map(a => `<li>${linkArq(e.envio_rel + "/" + a, "📄 " + a, false)}</li>`).join("")}</ul>
+      <button class="sec" onclick="abrirPasta('${esc(e.envio_rel)}')">Abrir a pasta para arrastar ↗</button></div></div>
+    <div class="passo"><div class="num">3</div><div><b>Cole este pedido e envie</b>
+      <div class="pedido"><code>${esc(e.pedido)}</code><button class="sec" id="btnPedido">Copiar</button></div>
+      <div class="ctx" style="margin-top:6px">Chamar a habilidade com <b>@</b> evita que o Gemini escolha outra sozinho.</div></div></div>
+    <div class="passo"><div class="num">4</div><div><b>Traga a resposta do Gemini</b>
+      <div class="soltar" id="zonaResposta">Arraste aqui o(s) arquivo(s) que o Gemini gerou (ou clique para escolher)<div class="lista"></div></div>
+      <details><summary>…ou cole o texto da resposta</summary><textarea id="textoResposta" placeholder="Cole aqui a resposta inteira do Gemini"></textarea></details>
+      ${e.etapa === "1" ? `<div class="dica">Nesta etapa o Gemini devolve <b>dois</b> arquivos (transcrição preparada e relatório): traga os dois.</div>` : ""}
+      ${e.etapa === "3" ? `<div class="dica">Se o Gemini escrever <b>CONTINUA</b>, peça "continue" e traga todas as partes juntas.</div>` : ""}
+      <div class="acoes"><button id="btnConferir">Conferir e seguir</button>
+      ${e.demo ? `<button class="sec" id="btnDemo">Usar a resposta gravada do Gemini</button>` : ""}
+      <span id="rodando" class="ctx oculto">Rodando resolvedor e validador…</span></div></div></div>
+  </div>`;
+  $("#btnPedido").onclick = ev => copiar(e.pedido, ev.target);
+  zona($("#zonaResposta"), true);
+  $("#btnConferir").onclick = () => enviarResposta(false);
+  if (e.demo) $("#btnDemo").onclick = () => enviarResposta(true);
+}
+async function abrirPasta(sub) { const r = await api("/api/abrir", {nome: est.nome, sub}); if (r.erro) alert(r.erro); }
+async function enviarResposta(demo) {
+  const z = $("#zonaResposta"), texto = $("#textoResposta").value;
+  if (!demo && !z.arquivos.length && !texto.trim()) return alert("Anexe o arquivo que o Gemini devolveu ou cole a resposta.");
+  const arquivos = await Promise.all(z.arquivos.map(arquivoB64));
+  document.querySelectorAll("#etapa button").forEach(b => b.disabled = true); $("#rodando").classList.remove("oculto");
+  const r = await api("/api/responder", {nome: est.nome, demo, arquivos, texto});
+  if (r.erro) { alert(r.erro); document.querySelectorAll("#etapa button").forEach(b => b.disabled = false); $("#rodando").classList.add("oculto"); return; }
+  await carregarLista(est.nome); window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function desenharCheckpoint(alvo) {
+  const c = est.checkpoint;
+  alvo.innerHTML = `<div class="cartao">
+    <h2>Checkpoint do analista${est.demo ? '<span class="demo-tag">DEMONSTRAÇÃO</span>' : ""}</h2>
+    <p class="desc">A transcrição está limpa. Antes da extração, confirme os termos duvidosos e o papel de cada pessoa: isso vai para o documento final.</p>
+    <div class="passo"><div class="num">1</div><div><b>Termos a verificar (${c.verificar.length})</b>
+      ${c.verificar.length ? `<table><tr><th style="width:58%">Onde aparece</th><th>Termo correto</th></tr>
+      ${c.verificar.map((v, i) => `<tr><td class="ctx">[${esc(v.bloco)}] …${esc(v.antes)}<mark>[VERIFICAR: ${esc(v.marca)}]</mark>${esc(v.depois)}…</td>
+        <td><input type="text" data-verif="${i}" value="${esc(v.sugestao)}" placeholder="vazio = manter a dúvida"></td></tr>`).join("")}</table>`
+      : `<div class="ctx">Nenhum termo duvidoso.</div>`}</div></div>
+    <div class="passo"><div class="num">2</div><div><b>Papel / área de cada participante</b>
+      <table><tr><th>Nome na transcrição</th><th style="width:70px">Falas</th><th>Papel / área</th></tr>
+      ${c.participantes.map(p => `<tr><td>${esc(p.nome)}</td><td>${p.blocos}</td>
+        <td><input type="text" data-pessoa="${esc(p.nome)}" value="${esc(p.papel.toLowerCase().startsWith("a confirmar") ? "" : p.papel)}" placeholder="Ex.: Gerente de Supply Chain (Cliente)"></td></tr>`).join("")}</table>
+      <div class="ctx" style="margin-top:6px">O documento cita papéis, não nomes. Microfone de sala: descreva quem fala por ele.</div></div></div>
+    <div class="passo"><div class="num">3</div><div><b>Confira o que foi removido como ruído</b>
+      ${linkArq("relatorio-preparacao.md", "Abrir o relatório de preparação ↗", true)} ·
+      ${linkArq("transcricao-preparada.md", "Abrir a transcrição preparada ↗", true)}
+      <div class="ctx" style="margin-top:6px">Se algo removido tinha conteúdo de negócio, ajuste antes de seguir.</div></div></div>
+    <div class="acoes"><button id="btnCheck">Confirmar e liberar a extração</button></div>
+  </div>`;
+  $("#btnCheck").onclick = async ev => {
+    const verificar = [...document.querySelectorAll("[data-verif]")].map(i => i.value);
+    const papeis = {}; document.querySelectorAll("[data-pessoa]").forEach(i => papeis[i.dataset.pessoa] = i.value);
+    if (Object.values(papeis).some(v => !v.trim()) && !confirm("Há participantes sem papel. Eles sairão como 'A definir' no documento. Seguir assim?")) return;
+    ev.target.disabled = true;
+    const r = await api("/api/checkpoint", {nome: est.nome, verificar, papeis});
+    if (r.erro) { alert(r.erro); ev.target.disabled = false; return; }
+    await carregarLista(est.nome);
+  };
+}
+
+function desenharFim(alvo) {
+  const r = est.resumo || {}, f = est.final;
+  alvo.innerHTML = `<div class="cartao">
+    <h2>Documento pronto ✓${est.demo ? '<span class="demo-tag">DEMONSTRAÇÃO</span>' : ""}</h2>
+    <p class="desc">Toda a cadeia foi conferida: cada regra aponta para a fala de onde veio ([T-XXX] e horário), e nada se perdeu entre as etapas.</p>
+    <div class="numeros">
+      <div><strong>${r.rf ?? "–"}</strong><span>requisitos funcionais</span></div>
+      <div><strong>${r.rnf ?? "–"}</strong><span>não funcionais</span></div>
+      <div><strong>${r.criterios ?? "–"}</strong><span>critérios de aceite</span></div>
+      <div><strong>${r.pendencias ?? "–"}</strong><span>pendências e riscos</span></div>
+    </div>
+    <div class="acoes">
+      ${f.docx ? `<a class="botao" href="/arquivo?nome=${encodeURIComponent(est.nome)}&p=levantamento-requisitos.docx">Baixar em Word (.docx)</a>` : `<span class="ctx">Word não gerado (instale o LibreOffice ou use o Word do Windows).</span>`}
+      ${f.md ? `<a class="botao sec" href="/arquivo?nome=${encodeURIComponent(est.nome)}&p=levantamento-requisitos.md">Baixar em Markdown</a>` : ""}
+      ${f.validacao ? `<a class="botao sec" target="_blank" href="/arquivo?nome=${encodeURIComponent(est.nome)}&p=validacao.md&ver=1">Ver relatório de validação ↗</a>` : ""}
+      <button class="sec" onclick="abrirPasta('')">Abrir a pasta da análise ↗</button>
+    </div>
+    <div class="dica">Revise começando pelo <b>Anexo A</b> do documento: ele lista o que ficou provisório, divergente ou sem resposta.</div>
+  </div>`;
+}
+
+zona($("#zonaTranscricao"), false, () => {
+  const z = $("#zonaTranscricao"); if (z.arquivos.length && !$("#novoNome").value) $("#novoNome").value = z.arquivos[0].name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
+});
+zona($("#zonaRoteiro"), false);
+carregarLista();
+</script>
+</body>
+</html>

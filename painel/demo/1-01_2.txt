@@ -1,0 +1,39 @@
+# Relatório de preparação
+Reunião: Painel de Ruptura de Estoque
+Base: parte-01.md (68 blocos, T-001 a T-068)
+
+## Trechos removidos (bloco inteiro)
+| ID / Intervalo | Horário | Motivo |
+|---|---|---|
+| T-001 a T-005 | 00:00:00 | Saudações iniciais e teste de áudio/câmera (logística da reunião). |
+| T-066 a T-068 | 00:15:54 | Conversa fora do assunto (comentários sobre jogo de futebol). |
+
+## Trechos inaudíveis ou incompletos
+| ID | Horário | Trecho / Marca | Observação (o que ficou incompleto) |
+|---|---|---|---|
+| T-062 | 00:15:54 | A bronze de estoque fica [inaudível] dias, depois vai pro armazenamento frio. | Quantidade de dias de retenção dos dados na camada bronze de estoque ficou inaudível. |
+
+## Termos a verificar
+| ID | Horário | Trecho com a marca | Termo sugerido |
+|---|---|---|---|
+| T-054 | 00:15:54 | ...a tabela de estoque do nexo [VERIFICAR: Nexus?], a de cadastro de produto... | Nexus |
+
+## Participantes (para confirmação do analista)
+| Nome (como na transcrição) | Papel / Área informado na própria fala ou origem | Papel / Área confirmado pelo analista |
+|---|---|---|
+| Lucas Andrade | Analista de requisitos (T-012) | |
+| Fernanda Lima | Gerente de supply chain da Farmácias Vida Nova (T-013) | |
+| Marcos Vieira | Responsável pela planilha semanal de ruptura / supply chain (T-013, T-014) | |
+| Sala de Reunião 3 | Microfone compartilhado: Sérgio, gerente regional Norte (T-006, T-011, T-040, T-051; também T-066 e T-068 removidos) e Tatiane, regional Sul (T-006, T-007, T-042) | |
+| Paula Siqueira | Engenharia de dados (T-008, T-052) | |
+
+## Checklist do analista (antes da Skill 2)
+- [ ] Resolver cada `[VERIFICAR: ...]` na `transcricao-preparada.md`: trocar por `[CONFIRMADO: termo correto]` (ex.: `ícone esteira [CONFIRMADO: ICMS-ST]`) ou por `[CONFIRMADO: termo original]` se a transcrição estava certa. Marcas não resolvidas seguem como `Termo a verificar`.
+- [ ] Preencher o papel/área de cada participante (aqui ou em `participantes.md`).
+- [ ] Conferir se algum bloco removido tinha conteúdo de negócio.
+
+## Observações
+- Corte parcial: `T-038` — removida interjeição inicial de hesitação ("Hum. "), mantendo a fala sobre o adiamento da decisão.
+- Corte parcial: `T-052` — removida justificativa de atraso ("Oi, gente, desculpa, tava em outra reunião. "), mantendo a identificação de papel/área ("Paula, engenharia de dados.").
+- Participante mencionado para entrada posterior na reunião (sem falas nesta parte): Diego, do BI (`T-008`).
+- Conferência: 68 blocos na base, 60 na preparada, 8 removidos (todos listados acima); números, negações e marcadores conferidos.

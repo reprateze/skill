@@ -1,0 +1,100 @@
+# Transcrição preparada
+Reunião: Painel de Ruptura de Estoque
+Participantes: Lucas Andrade, Paula Siqueira, Marcos Vieira, Fernanda Lima, Sala de Reunião 3, Diego Martins
+Duração: 00:22:24 a 00:33:43
+
+[T-069] [00:22:24] Lucas Andrade: Paula, como você imagina a gold?
+
+[T-070] [00:22:24] Paula Siqueira: Uma tabela detalhada, uma linha por SKU, loja e dia, com a flag de mix, a flag de ruptura e o motivo de exclusão, e uma visão agregada por dia, loja, região, categoria e curva.
+
+[T-071] [00:22:24] Lucas Andrade: E a curva ABC, vocês calculam no lake?
+
+[T-072] [00:22:24] Paula Siqueira: Dá pra calcular, a gente tem a venda. Mas aí a regra tem que ser exatamente a do Marcos.
+
+[T-073] [00:22:24] Marcos Vieira: Faturamento dos últimos três meses, por loja, 80, 15 e 5. Eu mando a planilha pra conferir.
+
+[T-074] [00:22:24] Lucas Andrade: E erro de cadastro, tipo produto sem categoria?
+
+[T-075] [00:22:24] Paula Siqueira: Tem bastante produto sem categoria. Eu sugiro jogar numa categoria Sem categoria, em vez de tirar.
+
+[T-076] [00:22:24] Fernanda Lima: Concordo, não tira. Mostra como Sem categoria que aí eu cobro o cadastro.
+
+[T-077] [00:22:24] Marcos Vieira: Lucas, voltando naquele ponto do mix. Na verdade é 60 dias, não 90. Noventa era a regra antiga, mudou no ano passado.
+
+[T-078] [00:22:24] Fernanda Lima: Isso, 60. Eu tinha esquecido também.
+
+[T-079] [00:22:24] Lucas Andrade: Corrigindo então: no mix, SKU ativo com venda na loja nos últimos 60 dias.
+
+[T-080] [00:22:24] Sala de Reunião 3: Tatiane falando. Uma coisa que não é bem do indicador: no Sul a gente tem muito problema de produto vencido na prateleira. Ele conta como estoque, mas não dá pra vender.
+
+[T-081] [00:22:24] Fernanda Lima: Isso é outro assunto, Tatiane, mas é bom registrar.
+
+[T-082] [00:28:36] Diego Martins: Diego, do BI.
+
+[T-083] [00:28:36] Lucas Andrade: Oi, Diego. Tá sendo gravada, tudo bem? A gente precisa do painel no Interact lendo da gold, atualizado todo dia.
+
+[T-084] [00:28:36] Diego Martins: Tudo bem. O Interact lê da gold pelo conector. Eu agendo a atualização às 9 e meia, depois da gold.
+
+[T-085] [00:28:36] Lucas Andrade: E os filtros?
+
+[T-086] [00:28:36] Fernanda Lima: Loja, regional, categoria, curva ABC e fornecedor.
+
+[T-087] [00:28:36] Lucas Andrade: E quem vê o quê?
+
+[T-088] [00:28:36] Fernanda Lima: Gerente de loja vê só a loja dele. Gerente regional vê a regional. Supply e diretoria veem tudo.
+
+[T-089] [00:28:36] Diego Martins: Isso eu faço com segurança por linha. Preciso da lista de qual usuário é gerente de qual loja.
+
+[T-090] [00:28:36] Fernanda Lima: Eu te mando essa lista.
+
+[T-091] [00:28:36] Marcos Vieira: Ah, e seria bom o gerente da loja receber um e-mail quando um produto curva A zerar.
+
+[T-092] [00:28:36] Fernanda Lima: Isso, isso é importante.
+
+[T-093] [00:28:36] Lucas Andrade: Tá. Diego, e o volume? São 120 lojas vezes uns 8 mil SKUs por dia.
+
+[T-094] [00:28:36] Diego Martins: Dá quase um milhão de linhas por dia na detalhada. O conector do Interact tem um limite de linhas por consulta, acho que é de
+
+[T-097] [00:28:36] Lucas Andrade: Tá, depois eu confirmo com ele esse limite.
+
+[T-098] [00:28:36] Fernanda Lima: Lucas, eu queria ver também quanto a gente perde de venda com a ruptura. Média de venda dos últimos 28 dias vezes os dias em ruptura.
+
+[T-099] [00:28:36] Lucas Andrade: Isso entra agora?
+
+[T-100] [00:28:36] Fernanda Lima: Não, deixa pra segunda fase. Primeiro o indicador certo.
+
+[T-101] [00:28:36] Lucas Andrade: Venda perdida na fase dois. E ruptura no CD e no e-commerce?
+
+[T-102] [00:28:36] Fernanda Lima: Não entra. O CD tem indicador próprio, e o e-commerce é outro time. Previsão de demanda também não é desse projeto.
+
+[T-103] [00:28:36] Sala de Reunião 3: Tatiane aqui. Voltando lá na regra do Norte: no Sul tem duas lojas que também recebem só uma vez por semana, Pelotas e Rio Grande. Elas deviam ter a mesma regra dos dois dias?
+
+[T-104] [00:28:36] Fernanda Lima: Boa, Tatiane. Eu acho que sim, mas aí a regra vira por loja, não por regional. Vou levar isso junto pra diretoria.
+
+[T-105] [00:28:36] Lucas Andrade: Anotado: a regra dos dois dias pode passar a ser por loja, com Pelotas e Rio Grande, a confirmar com a diretoria.
+
+[T-107] [00:28:36] Lucas Andrade: Sem problema, Diego. Depois te pergunto daquele limite.
+
+[T-108] [00:33:43] Fernanda Lima: E prazo: eu queria o painel até o fim de fevereiro de 2027. Em março tem a convenção de gerentes.
+
+[T-109] [00:33:43] Paula Siqueira: Sem a carga histórica dá. Com os 12 meses, depende do Nexus.
+
+[T-110] [00:33:43] Lucas Andrade: Deixa eu resumir. Ruptura é o par SKU e loja no mix com estoque disponível zerado ou negativo, físico menos reservado, na foto das 6 da manhã.
+
+[T-111] [00:33:43] Fernanda Lima: Às 8, Lucas, não às 6. O inventário noturno só termina às 7.
+
+[T-112] [00:33:43] Lucas Andrade: Às 8, corrigido. Mix é SKU ativo com venda nos últimos 90 dias na loja. Saem fora de linha e sazonal fora de época. Promoção fica. Controlado em aberto. Norte só conta com dois dias zerado, a confirmar.
+
+[T-113] [00:33:43] Marcos Vieira: Isso.
+
+[T-114] [00:33:43] Lucas Andrade: Meta 3% geral e 2% na curva A, curva por loja. Painel com filtros por loja, regional, categoria, curva e fornecedor, acesso por perfil. Venda perdida na fase dois. CD, e-commerce e previsão de demanda fora.
+
+[T-115] [00:33:43] Fernanda Lima: Perfeito.
+
+[T-116] [00:33:43] Lucas Andrade: Pendências: Marcos manda a lista de sazonais e a planilha da curva. Fernanda confirma a regra do Norte e de Pelotas e Rio Grande com a diretoria, e manda a lista de gerentes pro Diego. Paula vê o estoque reservado e a carga histórica. E eu confirmo o limite do conector com o Diego.
+
+[T-117] [00:33:43] Fernanda Lima: É isso. Obrigada, pessoal.
+
+[T-118] [00:33:43] Lucas Andrade: Obrigado a todos. Encerramos por aqui.
+
+[T-119] [00:33:43] Sala de Reunião 3: Tchau, pessoal.
